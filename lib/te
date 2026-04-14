@@ -1,0 +1,61 @@
+Run Flutter Android from VS Code
+1
+2
+Running a Flutter app on Android from VS Code requires setting up the Android SDK/emulator and using Flutter commands directly in the editor.
+
+Setup and Run
+
+1. Install Required Tools
+
+Install Flutter SDK and add it to your system PATH.
+
+Install Android Studio (for Android SDK & Emulator tools).
+
+Ensure ANDROID_HOME or ANDROID_SDK_ROOT environment variable points to your SDK location.
+
+Run:
+
+flutter doctor
+Copy
+2. Create or Start an Emulator
+
+In VS Code, click the Device Selector (bottom-right).
+
+If no emulator exists, create one via Android Studio’s AVD Manager or run:
+
+sdkmanager --install "system-images;android-34;google_apis;x86_64"
+avdmanager create avd -n myEmu -k "system-images;android-34;google_apis;x86_64"
+Copy
+Start the emulator:
+
+emulator -avd myEmu
+Copy
+3. Select Device in VS Code
+
+Click the device list in VS Code and choose your running emulator or connected physical device.
+
+4. Run the App
+
+Open your Flutter project in VS Code.
+
+Press F5 or run:
+
+flutter run
+Copy
+To target a specific device:
+
+flutter devices
+flutter run -d <device_id>
+Copy
+Best Practices
+
+Enable virtualization in BIOS for faster emulator performance.
+
+Use flutter clean before rebuilding if you face build issues.
+
+For APK generation:
+
+flutter build apk --release
+Copy
+Following these steps ensures you can run and debug Flutter apps on Android directly from VS Code without switching to Android Studio.
+
