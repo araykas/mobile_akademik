@@ -5,6 +5,9 @@ void main() {
 }
 
 class homePage extends StatelessWidget {
+  const homePage({super.key});
+
+  @override
   build(context) {
     return MaterialApp(
       home: Scaffold(
